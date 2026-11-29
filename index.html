@@ -842,7 +842,10 @@
       "copy_1795942203172_619": { "zh-TW": "手幅", "en": "Slogan" },
       "1795942671813": { "zh-TW": "生咖入場資訊", "en": "Admission Info" },
       "1795942780510": { "zh-TW": "生咖地點\r\ncafe noote", "en": "Location\r\ncafe noote" },
-      "1795943512595": { "zh-TW": "Winter is coming", "en": "Winter is coming" }
+      "1795943512595": { "zh-TW": "Winter is coming", "en": "Winter is coming" },
+      "folder_1795952437157": { "zh-TW": "WINTER CD", "en": "WINTER CD" },
+      "1795952514637": { "zh-TW": "WINTER Blues CD", "en": "WINTER Blues CD" },
+      "1795952587620": { "zh-TW": "WINTER Blues video", "en": "WINTER Blues video" }
     };
 
     const NOTE_CONTENT_I18N = {
@@ -1143,10 +1146,51 @@
           "parentId": "folder_1789233534244",
           "type": "video",
           "name": "Winter is coming",
-          "icon": "https://win98icons.alexmeub.com/icons/png/cd_audio_cd_a-4.png",
+          "icon": "assets/photo/poster_black.png",
           "content": "",
           "url": "",
           "mediaUrl": "assets/videos/1080pPoster_floating_down.mp4",
+          "pos": {
+            "x": 120,
+            "y": 120
+          }
+        },
+        {
+          "id": "folder_1795952437157",
+          "parentId": "folder_1789230844971",
+          "type": "folder",
+          "name": "WINTER CD",
+          "iconType": "pure",
+          "icon": "https://win98icons.alexmeub.com/icons/png/directory_open_file_mydocs-4.png",
+          "coverBadge": "",
+          "pos": {
+            "x": 120,
+            "y": 120
+          }
+        },
+        {
+          "id": "1795952514637",
+          "parentId": "folder_1795952437157",
+          "type": "image",
+          "name": "WINTER Blues CD",
+          "icon": "assets/photo/bluescd/WINTER BluesCD_ig_1080x1080.jpg",
+          "content": "",
+          "url": "",
+          "mediaUrl": "assets/photo/bluescd/WINTER BluesCD_ig_1080x1080.jpg",
+          "pos": {
+            "x": 120,
+            "y": 120
+          }
+        },
+        {
+          "id": "1795952587620",
+          "parentId": "folder_1795952437157",
+          "type": "video",
+          "name": "WINTER Blues video",
+          "icon": "assets/photo/bluescd/WINTER BluesCD內_wide_1920x1080.jpg",
+          "content": "",
+          "url": "",
+          "mediaUrl": "assets/videos/WINTER BluesCD前翻_1080x1350.mp4",
           "pos": {
             "x": 120,
             "y": 120
@@ -1155,7 +1199,7 @@
       ]
     };
 
-    const CONFIG_VERSION = "winter_desktop_clean_wildwest_v2026_85";
+    const CONFIG_VERSION = "winter_desktop_clean_wildwest_v2026_86";
     if (localStorage.getItem("winter_version") !== CONFIG_VERSION) {
       localStorage.setItem("winter_version", CONFIG_VERSION);
       localStorage.setItem("winter_desktop_config", JSON.stringify(MASTER_CONFIG));

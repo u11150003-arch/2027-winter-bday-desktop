@@ -193,6 +193,43 @@
       font-family: "Pixelated MS Sans Serif", Arial, sans-serif !important;
     }
 
+    /* 資料夾內部：放大圖示與容器，並優化白底字色清晰度 */
+    #folderInnerContent .icon-wrapper {
+      width: 118px;
+      padding: 6px 4px;
+      color: #111;
+      text-shadow: none;
+    }
+    #folderInnerContent .icon-wrapper.selected {
+      background: rgba(66, 88, 110, 0.22);
+      outline: 1px dotted #42586e;
+    }
+    #folderInnerContent .icon-wrapper.selected span {
+      background: #42586e;
+      color: #fff;
+    }
+    #folderInnerContent .icon-art-box {
+      width: 72px;
+      height: 72px;
+    }
+    #folderInnerContent .icon-art-box .base-img,
+    #folderInnerContent .icon-art-box .dog-wildwest-icon {
+      width: 66px;
+      height: 66px;
+    }
+    #folderInnerContent .icon-art-box .custom-cover-badge {
+      width: 30px;
+      height: 30px;
+    }
+    #folderInnerContent .single-file-img {
+      width: 68px !important;
+      height: 68px !important;
+    }
+    #folderInnerContent .icon-wrapper span {
+      font-size: 12px;
+      margin-top: 5px;
+    }
+
     .admin-only { display: none !important; }
     body.admin-mode .admin-only { display: inline-flex !important; }
 
@@ -436,7 +473,7 @@
 </head>
 <body onclick="handleGlobalClick(event)">
 
-  <!-- 頂部經典復古系統列（高度穩定預設，文字不被瀏海切邊） -->
+  <!-- 頂部經典復古系統列 -->
   <div class="system-top-strip">
     <span>🖥️ Winter XP</span>
     <span id="topClockDisplay">12:00</span>
@@ -638,7 +675,7 @@
         <button class="admin-only" id="fBtnImage" onclick="createItemInsideFolder('image', event)">+ 圖片</button>
         <button class="admin-only" id="fBtnPaste" onclick="pasteItem(currentOpenFolderId, event)" style="background:#ffffe0; font-weight:bold;">📌 貼上到此</button>
       </div>
-      <div id="folderInnerContent" style="display:flex; gap:10px; flex-wrap:wrap; min-height:120px; padding:8px; background:#fff; border: 2px inset #dfdfdf;"></div>
+      <div id="folderInnerContent" style="display:flex; gap:14px; flex-wrap:wrap; min-height:140px; padding:12px; background:#fff; border: 2px inset #dfdfdf;"></div>
     </div>
   </div>
 
@@ -791,7 +828,7 @@
     const ICON_DOG_PONYO = "https://lh3.googleusercontent.com/d/17WOfRelvxF9qJrmBwUpOuJGdgFaLj06o";
     const W_FORM_ICON = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'><path d='M10 4 h20 l10 10 v30 h-30 Z' fill='%23ffffff' stroke='%23000000' stroke-width='2'/><path d='M30 4 v10 h10' fill='%23dfdfdf' stroke='%23000000' stroke-width='2'/><text x='13' y='35' font-family='Arial Black, sans-serif' font-size='22' font-weight='bold' fill='%230000ff'>W</text></svg>";
 
-    /* 全局項目名稱多語言字典 (英文版視訊正式修正為 Video Call) */
+    /* 全局項目名稱多語言字典 */
     const ITEM_NAMES_I18N = {
       "folder_1789233534244": { "zh-TW": "生咖資訊", "en": "Bday Cafe Info" },
       "folder_1789230959703": { "zh-TW": "生咖應援物", "en": "Support Goods" },
@@ -799,12 +836,13 @@
       "l1": { "zh-TW": "生咖網站", "en": "BdayCafe Website" },
       "winter_wildwest_entry": { "zh-TW": "WINTER WILDWEST 視訊", "en": "WINTER WILDWEST Video Call" },
       "winter_cd_standalone_entry": { "zh-TW": "WINTER PLAYLIST", "en": "WINTER PLAYLIST" },
-      "folder_1789230890651": { "zh-TW": "手幅-2款", "en": "Slogan - 2 Types" },
-      "img1": { "zh-TW": "手幅Serenade ver", "en": "Slogan Serenade ver" },
-      "1791354343327": { "zh-TW": "手幅Saddle Up ver", "en": "Slogan Saddle Up ver" },
       "folder_1791354254088": { "zh-TW": "新資料夾", "en": "New Folder" },
       "n1": { "zh-TW": "生咖應援物", "en": "Support Goods" },
-      "1789230813079": { "zh-TW": "Lucky Draw", "en": "Lucky Draw" }
+      "copy_1795942068960_485": { "zh-TW": "Lucky Draw", "en": "Lucky Draw" },
+      "copy_1795942203172_619": { "zh-TW": "手幅", "en": "Slogan" },
+      "1795942671813": { "zh-TW": "生咖入場資訊", "en": "Admission Info" },
+      "1795942780510": { "zh-TW": "生咖地點\r\ncafe noote", "en": "Location\r\ncafe noote" },
+      "1795943512595": { "zh-TW": "Winter is coming", "en": "Winter is coming" }
     };
 
     const NOTE_CONTENT_I18N = {
@@ -812,9 +850,9 @@
         "zh-TW": "1. 應援小卡\n2. 明信片",
         "en": "1. Photocard\n2. Postcard"
       },
-      "1789230813079": {
-        "zh-TW": "共250抽，每日不限抽數\r\n斗山球衣-1\r\nA2水晶版畫-8\r\nA3無框畫-8\r\n15*20cm小無框畫-30\r\n自製手幅-18\r\n照片書禮盒-20\r\nSOLO曲目 專輯-30\r\n年曆-80\r\n風火輪小車-50\r\n場佈立牌-3\r\n空專-15",
-        "en": "Total 250 draws, unlimited per day\r\nDoosan Jersey - 1\r\nA2 Crystal Print - 8\r\nA3 Canvas Print - 8\r\n15*20cm Small Canvas - 30\r\nCustom Slogan - 18\r\nPhoto Book Box - 20\r\nSOLO Album - 30\r\nCalendar - 80\r\nHot Wheels Car - 50\r\nStandee - 3\r\nUnsealed Album - 15"
+      "copy_1795942068960_485": {
+        "zh-TW": "入場應援禮每日限量：1/1 共 100 份、1/2 與 1/3 各 50 份。\r\n每份入場禮皆附一張抽獎票卡，憑票卡參加現場抽獎，人人有獎！\r\n抽獎僅限領取入場禮的朋友參加，未領到入場禮恕無法參加抽獎。\r\n斗山球衣-1\r\nA2水晶版畫-8\r\nA3無框畫-8\r\n15*20cm小無框畫-30\r\n自製手幅-18\r\n照片書禮盒-20\r\nSOLO曲目 專輯-30\r\n年曆-80\r\n風火輪小車-50\r\n場佈立牌-3\r\n空專-15",
+        "en": "Daily limited admission gifts: 100 sets on 1/1, 50 sets each on 1/2 & 1/3.\r\nEach admission gift includes a raffle ticket for the on-site Lucky Draw — everyone wins!\r\nOnly guests who receive an admission gift may participate in the draw.\r\nDoosan Jersey - 1\r\nA2 Crystal Print - 8\r\nA3 Canvas Print - 8\r\n15*20cm Small Canvas - 30\r\nCustom Slogan - 18\r\nPhoto Book Box - 20\r\nSOLO Album - 30\r\nCalendar - 80\r\nHot Wheels Car - 50\r\nStandee - 3\r\nUnsealed Album - 15"
       }
     };
 
@@ -951,7 +989,10 @@
           "icon": "https://lh3.googleusercontent.com/d/17WOfRelvxF9qJrmBwUpOuJGdgFaLj06o",
           "coverBadge": "",
           "url": "https://u11150003-arch.github.io/winter-wildwest/",
-          "pos": { "x": 6, "y": 345 }
+          "pos": {
+            "x": 6,
+            "y": 345
+          }
         },
         {
           "id": "winter_cd_standalone_entry",
@@ -962,16 +1003,10 @@
           "icon": "https://win98icons.alexmeub.com/icons/png/cd_drive-5.png",
           "coverBadge": "https://lh3.googleusercontent.com/d/1R3m2fbip6zXRkHx0ujIQtW4VcoOkDnax",
           "url": "https://winterplaylist.netlify.app",
-          "pos": { "x": 6, "y": 435 }
-        },
-        {
-          "id": "img1",
-          "parentId": "folder_1789230890651",
-          "type": "image",
-          "name": "手幅Serenade ver",
-          "icon": "https://lh3.googleusercontent.com/d/1sitVj0KVurInlsBz9BoIj1xA279bc9kS",
-          "mediaUrl": "https://lh3.googleusercontent.com/d/1sitVj0KVurInlsBz9BoIj1xA279bc9kS",
-          "pos": { "x": 16, "y": 168 }
+          "pos": {
+            "x": 6,
+            "y": 435
+          }
         },
         {
           "id": "n1",
@@ -980,25 +1015,22 @@
           "name": "生咖應援物",
           "icon": "https://win98icons.alexmeub.com/icons/png/notepad-5.png",
           "content": "1. 應援小卡\n2. 明信片",
-          "pos": { "x": 6, "y": 244 }
+          "pos": {
+            "x": 6,
+            "y": 244
+          }
         },
         {
           "id": "l1",
           "parentId": null,
           "type": "link",
           "name": "生咖網站",
-          "icon": W_FORM_ICON,
+          "icon": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'><path d='M10 4 h20 l10 10 v30 h-30 Z' fill='%23ffffff' stroke='%23000000' stroke-width='2'/><path d='M30 4 v10 h10' fill='%23dfdfdf' stroke='%23000000' stroke-width='2'/><text x='13' y='35' font-family='Arial Black, sans-serif' font-size='22' font-weight='bold' fill='%230000ff'>W</text></svg>",
           "url": "https://wintertst0101.netlify.app/",
-          "pos": { "x": 6, "y": 262 }
-        },
-        {
-          "id": "1789230813079",
-          "parentId": "folder_1789230844971",
-          "type": "note",
-          "name": "Lucky Draw",
-          "icon": "https://win98icons.alexmeub.com/icons/png/notepad-5.png",
-          "content": "共250抽，每日不限抽數\r\n斗山球衣-1\r\nA2水晶版畫-8\r\nA3無框畫-8\r\n15*20cm小無框畫-30\r\n自製手幅-18\r\n照片書禮盒-20\r\nSOLO曲目 專輯-30\r\n年曆-80\r\n風火輪小車-50\r\n場佈立牌-3\r\n空專-15",
-          "pos": { "x": 120, "y": 120 }
+          "pos": {
+            "x": 6,
+            "y": 262
+          }
         },
         {
           "id": "folder_1789230844971",
@@ -1008,17 +1040,10 @@
           "iconType": "pure",
           "icon": "https://win98icons.alexmeub.com/icons/png/directory_open_file_mydocs-4.png",
           "coverBadge": "",
-          "pos": { "x": 6, "y": 178 }
-        },
-        {
-          "id": "folder_1789230890651",
-          "parentId": "folder_1789230844971",
-          "type": "folder",
-          "name": "手幅-2款",
-          "iconType": "pure",
-          "icon": "https://win98icons.alexmeub.com/icons/png/directory_open_file_mydocs-4.png",
-          "coverBadge": "",
-          "pos": { "x": 120, "y": 120 }
+          "pos": {
+            "x": 6,
+            "y": 178
+          }
         },
         {
           "id": "folder_1789230959703",
@@ -1028,7 +1053,10 @@
           "iconType": "pure",
           "icon": "https://win98icons.alexmeub.com/icons/png/directory_open_file_mydocs-4.png",
           "coverBadge": "",
-          "pos": { "x": 6, "y": 95 }
+          "pos": {
+            "x": 6,
+            "y": 95
+          }
         },
         {
           "id": "folder_1789233534244",
@@ -1038,7 +1066,10 @@
           "iconType": "pure",
           "icon": "https://win98icons.alexmeub.com/icons/png/directory_open_file_mydocs-4.png",
           "coverBadge": "",
-          "pos": { "x": 6, "y": 16 }
+          "pos": {
+            "x": 6,
+            "y": 16
+          }
         },
         {
           "id": "folder_1791354254088",
@@ -1048,23 +1079,83 @@
           "iconType": "pure",
           "icon": "https://win98icons.alexmeub.com/icons/png/directory_open_file_mydocs-4.png",
           "coverBadge": "",
-          "pos": { "x": 120, "y": 120 }
+          "pos": {
+            "x": 120,
+            "y": 120
+          }
         },
         {
-          "id": "1791354343327",
-          "parentId": "folder_1789230890651",
+          "id": "copy_1795942068960_485",
+          "parentId": "folder_1789230844971",
+          "type": "note",
+          "name": "Lucky Draw",
+          "icon": "https://win98icons.alexmeub.com/icons/png/notepad-5.png",
+          "content": "入場應援禮每日限量：1/1 共 100 份、1/2 與 1/3 各 50 份。\r\n每份入場禮皆附一張抽獎票卡，憑票卡參加現場抽獎，人人有獎！\r\n抽獎僅限領取入場禮的朋友參加，未領到入場禮恕無法參加抽獎。\r\n斗山球衣-1\r\nA2水晶版畫-8\r\nA3無框畫-8\r\n15*20cm小無框畫-30\r\n自製手幅-18\r\n照片書禮盒-20\r\nSOLO曲目 專輯-30\r\n年曆-80\r\n風火輪小車-50\r\n場佈立牌-3\r\n空專-15",
+          "pos": {
+            "x": 144,
+            "y": 144
+          }
+        },
+        {
+          "id": "copy_1795942203172_619",
+          "parentId": "folder_1789230844971",
           "type": "image",
-          "name": "手幅Saddle Up ver",
-          "icon": "https://lh3.googleusercontent.com/d/1pVL-i2bZIoceIEzgkAYQIyJi2iH0dnr8",
+          "name": "手幅",
+          "icon": "assets/photo/serenade_cheering_kit.png",
           "content": "",
           "url": "",
-          "mediaUrl": "https://lh3.googleusercontent.com/d/1pVL-i2bZIoceIEzgkAYQIyJi2iH0dnr8",
-          "pos": { "x": 120, "y": 120 }
+          "mediaUrl": "assets/photo/serenade_cheering_kit.png",
+          "pos": {
+            "x": 168,
+            "y": 168
+          }
+        },
+        {
+          "id": "1795942671813",
+          "parentId": "folder_1789233534244",
+          "type": "image",
+          "name": "生咖入場資訊",
+          "icon": "assets/photo/bday_information.png",
+          "content": "",
+          "url": "",
+          "mediaUrl": "assets/photo/bday_information.png",
+          "pos": {
+            "x": 120,
+            "y": 120
+          }
+        },
+        {
+          "id": "1795942780510",
+          "parentId": "folder_1789233534244",
+          "type": "image",
+          "name": "生咖地點\r\ncafe noote",
+          "icon": "assets/photo/bday_place.png",
+          "content": "",
+          "url": "",
+          "mediaUrl": "assets/photo/bday_place.png",
+          "pos": {
+            "x": 120,
+            "y": 120
+          }
+        },
+        {
+          "id": "1795943512595",
+          "parentId": "folder_1789233534244",
+          "type": "video",
+          "name": "Winter is coming",
+          "icon": "https://win98icons.alexmeub.com/icons/png/cd_audio_cd_a-4.png",
+          "content": "",
+          "url": "",
+          "mediaUrl": "assets/videos/1080pPoster_floating_down.mp4",
+          "pos": {
+            "x": 120,
+            "y": 120
+          }
         }
       ]
     };
 
-    const CONFIG_VERSION = "winter_desktop_clean_wildwest_v2026_84";
+    const CONFIG_VERSION = "winter_desktop_clean_wildwest_v2026_85";
     if (localStorage.getItem("winter_version") !== CONFIG_VERSION) {
       localStorage.setItem("winter_version", CONFIG_VERSION);
       localStorage.setItem("winter_desktop_config", JSON.stringify(MASTER_CONFIG));
@@ -1416,7 +1507,7 @@
         }
       } else {
         const displayIcon = (item.type === 'image' && item.mediaUrl) ? item.mediaUrl : (item.icon || ICON_FOLDER_DEFAULT);
-        iconHtml = `<img src="${displayIcon}" style="width:42px; height:42px; object-fit:contain;" onerror="this.src='${ICON_FOLDER_DEFAULT}'">`;
+        iconHtml = `<img src="${displayIcon}" class="single-file-img" style="width:42px; height:42px; object-fit:contain;" onerror="this.src='${ICON_FOLDER_DEFAULT}'">`;
       }
 
       const checkHtml = `<input type="checkbox" class="icon-select-check" ${isSelected ? 'checked' : ''} onclick="selectItem('${item.id}', event)">`;
@@ -2165,6 +2256,13 @@
         const directDownloadUrl = `https://drive.google.com/uc?export=download&id=${driveId}`;
         const a = document.createElement('a');
         a.href = directDownloadUrl;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      } else {
+        const a = document.createElement('a');
+        a.href = url;
         a.download = fileName;
         document.body.appendChild(a);
         a.click();

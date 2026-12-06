@@ -837,7 +837,7 @@
       "winter_wildwest_entry": { "zh-TW": "WINTER WILDWEST 視訊", "en": "WINTER WILDWEST Video Call" },
       "winter_cd_standalone_entry": { "zh-TW": "WINTER PLAYLIST", "en": "WINTER PLAYLIST" },
       "folder_1791354254088": { "zh-TW": "新資料夾", "en": "New Folder" },
-      "n1": { "zh-TW": "生咖應援物", "en": "Support Goods" },
+      "n1": { "zh-TW": "生咖基本應援物", "en": "Basic Support Goods" },
       "copy_1795942068960_485": { "zh-TW": "Lucky Draw", "en": "Lucky Draw" },
       "copy_1795942203172_619": { "zh-TW": "手幅", "en": "Slogan" },
       "1795942671813": { "zh-TW": "生咖入場資訊", "en": "Admission Info" },
@@ -850,8 +850,8 @@
 
     const NOTE_CONTENT_I18N = {
       "n1": {
-        "zh-TW": "1. 應援小卡\n2. 明信片",
-        "en": "1. Photocard\n2. Postcard"
+        "zh-TW": "基本應援物\r\n1/1生日當天  100份\r\nL夾-生日款\r\nA4海報-生日款\r\n小卡*2-生日款\r\n入場票根-生日款\r\n人生四格\r\n——————————\r\n½-⅓ 兩天各50份\r\nL夾\r\nA4海報\r\n小卡*2\r\n入場票根\r\n人生四格",
+        "en": "Basic Support Goods\r\n1/1 Birthday — 100 sets\r\nL-Folder (Birthday Ver.)\r\nA4 Poster (Birthday Ver.)\r\nPhotocard x2 (Birthday Ver.)\r\nAdmission Ticket (Birthday Ver.)\r\n4-Cut Photo\r\n——————————\r\n1/2–1/3 — 50 sets per day\r\nL-Folder\r\nA4 Poster\r\nPhotocard x2\r\nAdmission Ticket\r\n4-Cut Photo"
       },
       "copy_1795942068960_485": {
         "zh-TW": "入場應援禮每日限量：1/1 共 100 份、1/2 與 1/3 各 50 份。\r\n每份入場禮皆附一張抽獎票卡，憑票卡參加現場抽獎，人人有獎！\r\n抽獎僅限領取入場禮的朋友參加，未領到入場禮恕無法參加抽獎。\r\n斗山球衣-1\r\nA2水晶版畫-8\r\nA3無框畫-8\r\n15*20cm小無框畫-30\r\n自製手幅-18\r\n照片書禮盒-20\r\nSOLO曲目 專輯-30\r\n年曆-80\r\n風火輪小車-50\r\n場佈立牌-3\r\n空專-15",
@@ -1015,9 +1015,9 @@
           "id": "n1",
           "parentId": "folder_1789230959703",
           "type": "note",
-          "name": "生咖應援物",
+          "name": "生咖基本應援物",
           "icon": "https://win98icons.alexmeub.com/icons/png/notepad-5.png",
-          "content": "1. 應援小卡\n2. 明信片",
+          "content": "基本應援物\r\n1/1生日當天  100份\r\nL夾-生日款\r\nA4海報-生日款\r\n小卡*2-生日款\r\n入場票根-生日款\r\n人生四格\r\n——————————\r\n½-⅓ 兩天各50份\r\nL夾\r\nA4海報\r\n小卡*2\r\n入場票根\r\n人生四格",
           "pos": {
             "x": 6,
             "y": 244
@@ -1149,7 +1149,7 @@
           "icon": "assets/photo/poster_black.png",
           "content": "",
           "url": "",
-          "mediaUrl": "assets/videos/1080pPoster_floating_down.mp4",
+          "mediaUrl": "assets/videos/final_poster_video.mp4",
           "pos": {
             "x": 120,
             "y": 120
@@ -1199,7 +1199,7 @@
       ]
     };
 
-    const CONFIG_VERSION = "winter_desktop_clean_wildwest_v2026_86";
+    const CONFIG_VERSION = "winter_desktop_clean_wildwest_v2026_87";
     if (localStorage.getItem("winter_version") !== CONFIG_VERSION) {
       localStorage.setItem("winter_version", CONFIG_VERSION);
       localStorage.setItem("winter_desktop_config", JSON.stringify(MASTER_CONFIG));

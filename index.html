@@ -54,7 +54,7 @@
       font-family: "Pixelated MS Sans Serif", Arial, sans-serif;
     }
     
-    .icon-wrapper, .top-bar-wrapper button, .folder-nav-bar button, .start-menu li, .taskbar button, a, .title-bar-controls button, .lang-globe-btn, .stage-triangle-nav {
+    .icon-wrapper, .top-bar-wrapper button, .folder-nav-bar button, .start-menu li, .taskbar button, a, .title-bar-controls button, .lang-globe-btn {
       cursor: var(--star-cursor) !important;
     }
 
@@ -328,7 +328,7 @@
     }
     #album-win .media-container iframe { width: 100%; height: 100%; border: none; }
 
-    /* 統一多媒體（照片＋影片）檢視器：支援左右低透明度三角形切換、雙指縮放與影片滿版 */
+    /* 統一多媒體（照片＋影片）檢視器：不遮擋畫面、下排純三角形切換 */
     #media-gallery-win {
       width: 95vw;
       max-width: 720px;
@@ -394,48 +394,6 @@
       background: #000;
     }
 
-    /* 左右低透明度三角形按鍵 */
-    .stage-triangle-nav {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 30;
-      width: 38px;
-      height: 52px;
-      background: rgba(20, 20, 20, 0.24) !important;
-      border: 1px solid rgba(255, 255, 255, 0.22) !important;
-      box-shadow: none !important;
-      border-radius: 6px;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 0;
-      opacity: 0.48;
-      transition: opacity 0.18s ease, background 0.18s ease, transform 0.12s ease;
-      backdrop-filter: blur(2px);
-    }
-    .stage-triangle-nav:hover,
-    .stage-triangle-nav:active {
-      opacity: 0.88;
-      background: rgba(20, 20, 20, 0.52) !important;
-    }
-    .stage-triangle-nav:active {
-      transform: translateY(-50%) scale(0.94);
-    }
-    .stage-triangle-prev {
-      left: 8px;
-    }
-    .stage-triangle-next {
-      right: 8px;
-    }
-    .stage-triangle-nav svg {
-      width: 20px;
-      height: 20px;
-      fill: rgba(255, 255, 255, 0.85);
-      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.65));
-      pointer-events: none;
-    }
-
     .zoom-badge-hint {
       position: absolute;
       bottom: 8px;
@@ -455,11 +413,27 @@
       margin-top: 6px; padding: 4px; background: #c0c0c0; border: 1px outset #fff; flex-wrap: wrap; gap: 4px;
       flex-shrink: 0;
     }
-    .media-nav-group { display: flex; gap: 4px; align-items: center; }
+    .media-nav-group { display: flex; gap: 6px; align-items: center; }
     .media-toolbar button { 
       font-weight: bold; font-size: 11px; padding: 2px 8px; height: 26px;
-      display: inline-flex; align-items: center; gap: 5px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
     }
+    /* 下排純三角形切換按鍵樣式 */
+    .media-toolbar button.tri-nav-btn {
+      min-width: 44px;
+      padding: 2px 10px;
+    }
+    .media-toolbar button.tri-nav-btn svg {
+      width: 13px;
+      height: 13px;
+      fill: #333;
+      opacity: 0.65;
+      display: block;
+    }
+    .media-toolbar button.tri-nav-btn:active svg {
+      opacity: 1;
+    }
+
     .btn-line-icon {
       width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;
       flex-shrink: 0; display: inline-block;
@@ -812,7 +786,7 @@
     </div>
   </div>
 
-  <!-- 統一照片＋影片連續瀏覽檢視器（支援低透明度三角形切換、雙指縮放、照片下載） -->
+  <!-- 統一照片＋影片連續瀏覽檢視器（不遮擋畫面、下排純三角形切換） -->
   <div id="media-gallery-win" class="window win-modal" onclick="event.stopPropagation()">
     <div class="title-bar" onmousedown="dragElement(this.parentElement, event)">
       <div class="title-bar-text" id="galleryViewerTitle">🖼️ 檢視器</div>
@@ -824,32 +798,20 @@
     </div>
     <div class="window-body" style="background: #141414; padding: 4px;">
       <div class="gallery-stage" id="gallerySwipeStage">
-        <!-- 低透明度前一張三角形按鍵 -->
-        <button type="button" class="stage-triangle-nav stage-triangle-prev" id="btnStagePrev" onclick="switchGalleryItem(-1, event)" title="上一個">
-          <svg viewBox="0 0 24 24"><polygon points="16,4 6,12 16,20" /></svg>
-        </button>
-
         <img id="galleryPhotoDisplay" src="" alt="preview">
         <iframe id="galleryIframe" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="display:none;"></iframe>
         <video id="galleryVideo" controls playsinline controlsList="nodownload noplaybackrate" disablePictureInPicture oncontextmenu="return false;" style="display:none;"></video>
-
-        <!-- 低透明度後一張三角形按鍵 -->
-        <button type="button" class="stage-triangle-nav stage-triangle-next" id="btnStageNext" onclick="switchGalleryItem(1, event)" title="下一個">
-          <svg viewBox="0 0 24 24"><polygon points="8,4 18,12 8,20" /></svg>
-        </button>
 
         <div class="zoom-badge-hint" id="photoZoomHint">雙指／雙擊可縮放</div>
       </div>
 
       <div class="media-toolbar" id="galleryToolbarRow">
         <div class="media-nav-group">
-          <button type="button" id="btnToolbarPrev" onclick="switchGalleryItem(-1, event)">
-            <svg class="btn-line-icon" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
-            <span id="prevMediaTxt">上一個</span>
+          <button type="button" class="tri-nav-btn" id="btnToolbarPrev" onclick="switchGalleryItem(-1, event)" title="上一個">
+            <svg viewBox="0 0 24 24"><polygon points="16,4 6,12 16,20" /></svg>
           </button>
-          <button type="button" id="btnToolbarNext" onclick="switchGalleryItem(1, event)">
-            <span id="nextMediaTxt">下一個</span>
-            <svg class="btn-line-icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          <button type="button" class="tri-nav-btn" id="btnToolbarNext" onclick="switchGalleryItem(1, event)" title="下一個">
+            <svg viewBox="0 0 24 24"><polygon points="8,4 18,12 8,20" /></svg>
           </button>
         </div>
         <button type="button" id="btnDownloadPhoto" onclick="triggerPhotoSaveModal()">
@@ -991,8 +953,6 @@
         emptyFolder: "此資料夾為空",
         navBack: "⬅ 上一步",
         navForward: "➡ 下一步",
-        prevBtn: "上一個",
-        nextBtn: "下一個",
         downloadPhoto: "下載照片",
         zoomHint: "雙指／雙擊可縮放",
         albumTracks: "曲目清單：",
@@ -1033,8 +993,6 @@
         emptyFolder: "This folder is empty",
         navBack: "⬅ Back",
         navForward: "➡ Forward",
-        prevBtn: "Prev",
-        nextBtn: "Next",
         downloadPhoto: "Save Photo",
         zoomHint: "Pinch or double-tap to zoom",
         albumTracks: "Track List:",
@@ -1293,7 +1251,7 @@
       ]
     };
 
-    const CONFIG_VERSION = "winter_desktop_clean_wildwest_v2026_90";
+    const CONFIG_VERSION = "winter_desktop_clean_wildwest_v2026_91";
     if (localStorage.getItem("winter_version") !== CONFIG_VERSION) {
       localStorage.setItem("winter_version", CONFIG_VERSION);
       localStorage.setItem("winter_desktop_config", JSON.stringify(MASTER_CONFIG));
@@ -1303,7 +1261,6 @@
     if (!currentConfig.notification) currentConfig.notification = MASTER_CONFIG.notification;
     let itemsData = currentConfig.items;
 
-    /* 整合式多媒體輪播清單（同資料夾內的所有照片 + 影片） */
     let activeGalleryPlaylist = [];
     let currentGalleryIndex = -1;
     let notifAutoCloseTimer = null;
@@ -1350,8 +1307,6 @@
       setTxt('notifOkBtn', t.notifOk);
       setTxt('btnNavBack', t.navBack);
       setTxt('btnNavForward', t.navForward);
-      setTxt('prevMediaTxt', t.prevBtn);
-      setTxt('nextMediaTxt', t.nextBtn);
       setTxt('downloadPhotoTxt', t.downloadPhoto);
       setTxt('photoZoomHint', t.zoomHint);
       setTxt('albumTracksListLabel', t.albumTracks);
@@ -2268,7 +2223,6 @@
     /* 開啟統一照片＋影片輪播檢視器 */
     function openMediaGalleryByItem(item) {
       const scopeParentId = item.parentId;
-      // 收集同一資料夾內所有的圖片與影片，支援混合連續切換
       activeGalleryPlaylist = itemsData.filter(
         i => (i.type === 'image' || i.type === 'video') && i.parentId === scopeParentId
       );
@@ -2281,7 +2235,6 @@
       renderActiveGalleryItem();
       openWindow('media-gallery-win');
 
-      // 若點擊的是影片，自動展開為完整最大化畫面
       if (item.type === 'video') {
         const win = document.getElementById('media-gallery-win');
         if (win && !win.classList.contains('maximized')) {
@@ -2308,7 +2261,6 @@
       const dlPhotoBtn = document.getElementById('btnDownloadPhoto');
       const toolbarRow = document.getElementById('galleryToolbarRow');
 
-      // 先停止可能正在播放的影片
       videoEl.pause();
       videoEl.src = '';
       iframeEl.src = '';
@@ -2349,18 +2301,11 @@
           videoEl.play().catch(() => {});
         }
 
-        // 影片不供下載，若只有單支影片則隱藏下方工具列讓畫面最大
         if (toolbarRow) toolbarRow.style.display = hasMultiple ? 'flex' : 'none';
       }
 
-      // 顯示／隱藏左右低透明度三角形按鍵與工具列前後按鍵
-      const stagePrev = document.getElementById('btnStagePrev');
-      const stageNext = document.getElementById('btnStageNext');
       const barPrev = document.getElementById('btnToolbarPrev');
       const barNext = document.getElementById('btnToolbarNext');
-
-      if (stagePrev) stagePrev.style.display = hasMultiple ? 'flex' : 'none';
-      if (stageNext) stageNext.style.display = hasMultiple ? 'flex' : 'none';
       if (barPrev) barPrev.style.display = hasMultiple ? 'inline-flex' : 'none';
       if (barNext) barNext.style.display = hasMultiple ? 'inline-flex' : 'none';
     }
@@ -2384,7 +2329,7 @@
       closeWindow('media-gallery-win', e);
     }
 
-    /* 檢視器觸控與滑鼠手勢（照片模式支援雙指縮放、雙擊放大、平移；1x 狀態左右滑動切前後張） */
+    /* 檢視器觸控與滑鼠手勢 */
     (function initGalleryGestures() {
       const stage = document.getElementById('gallerySwipeStage');
       let initialPinchDist = 0;
@@ -2408,7 +2353,6 @@
       }
 
       stage.addEventListener('touchstart', (e) => {
-        if (e.target.closest('.stage-triangle-nav')) return;
         if (!isCurrentImage()) return;
 
         if (e.touches.length === 2) {
@@ -2495,8 +2439,7 @@
         applyPhotoTransform(false);
       }, { passive: false });
 
-      stage.addEventListener('dblclick', (e) => {
-        if (e.target.closest('.stage-triangle-nav')) return;
+      stage.addEventListener('dblclick', () => {
         if (!isCurrentImage()) return;
         if (photoScale > 1.05) resetPhotoTransform();
         else {

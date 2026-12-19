@@ -328,54 +328,66 @@
     }
     #album-win .media-container iframe { width: 100%; height: 100%; border: none; }
 
-    /* 統一多媒體（照片＋影片）檢視器：不遮擋畫面、下排純三角形切換 */
+    /* 統一多媒體（照片＋影片）檢視器：電腦與手機皆完整顯示不裁切，支援滾輪/雙指縮放與滑鼠/觸控拖曳 */
     #media-gallery-win {
-      width: 95vw;
-      max-width: 720px;
+      width: 92vw;
+      max-width: 820px;
+      height: calc(100dvh - var(--taskbar-h) - var(--topbar-h) - 24px);
     }
     @media (max-width: 768px) {
       #media-gallery-win:not(.maximized) {
         height: calc(100dvh - var(--taskbar-h) - var(--topbar-h) - 16px) !important;
       }
-      #media-gallery-win .window-body {
-        display: flex;
-        flex-direction: column;
-        height: calc(100% - 26px) !important;
-        max-height: calc(100% - 26px) !important;
-      }
-      #media-gallery-win .gallery-stage {
-        flex: 1;
-        max-height: none !important;
-      }
     }
-    #media-gallery-win.maximized .window-body {
+    #media-gallery-win .window-body {
       display: flex;
       flex-direction: column;
       height: calc(100% - 26px) !important;
       max-height: calc(100% - 26px) !important;
+      overflow: hidden !important;
+      background: #141414;
+      padding: 4px;
     }
-    #media-gallery-win.maximized .gallery-stage {
+    #media-gallery-win .gallery-stage {
       flex: 1;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
       max-height: none !important;
-    }
-
-    .gallery-stage {
-      width: 100%; min-height: 280px; max-height: 70vh;
-      display: flex; align-items: center; justify-content: center;
-      background: #141414; overflow: hidden; padding: 0; position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #141414;
+      overflow: hidden;
+      padding: 6px;
+      position: relative;
       touch-action: none;
+      cursor: zoom-in;
+    }
+    #media-gallery-win .gallery-stage.can-pan {
+      cursor: grab;
+    }
+    #media-gallery-win .gallery-stage.is-panning {
+      cursor: grabbing;
     }
     .gallery-stage.is-video-mode {
-      background: #000;
-      touch-action: auto;
+      background: #000 !important;
+      touch-action: auto !important;
+      padding: 0 !important;
+      cursor: default !important;
     }
     .gallery-stage img { 
-      max-width: 100%; max-height: 100%; object-fit: contain;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
       transform-origin: center center;
       transition: transform 0.08s ease-out;
       will-change: transform;
       user-select: none;
       -webkit-user-drag: none;
+      pointer-events: none;
     }
     .gallery-stage img.is-interacting {
       transition: none;
@@ -786,7 +798,7 @@
     </div>
   </div>
 
-  <!-- 統一照片＋影片連續瀏覽檢視器（不遮擋畫面、下排純三角形切換） -->
+  <!-- 統一照片＋影片連續瀏覽檢視器（支援電腦與手機完整顯示、滾輪/雙指縮放、滑鼠/手指拖曳平移） -->
   <div id="media-gallery-win" class="window win-modal" onclick="event.stopPropagation()">
     <div class="title-bar" onmousedown="dragElement(this.parentElement, event)">
       <div class="title-bar-text" id="galleryViewerTitle">🖼️ 檢視器</div>
@@ -796,13 +808,13 @@
         <button type="button" onmousedown="event.stopPropagation()" aria-label="Close" onclick="closeGalleryViewer(event)" title="關閉"></button>
       </div>
     </div>
-    <div class="window-body" style="background: #141414; padding: 4px;">
+    <div class="window-body">
       <div class="gallery-stage" id="gallerySwipeStage">
         <img id="galleryPhotoDisplay" src="" alt="preview">
         <iframe id="galleryIframe" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="display:none;"></iframe>
         <video id="galleryVideo" controls playsinline controlsList="nodownload noplaybackrate" disablePictureInPicture oncontextmenu="return false;" style="display:none;"></video>
 
-        <div class="zoom-badge-hint" id="photoZoomHint">雙指／雙擊可縮放</div>
+        <div class="zoom-badge-hint" id="photoZoomHint">滾輪／雙指可縮放、按住可拖曳</div>
       </div>
 
       <div class="media-toolbar" id="galleryToolbarRow">
@@ -892,15 +904,23 @@
       "winter_wildwest_entry": { "zh-TW": "WINTER WILDWEST 視訊", "en": "WINTER WILDWEST Video Call" },
       "winter_cd_standalone_entry": { "zh-TW": "WINTER PLAYLIST", "en": "WINTER PLAYLIST" },
       "n1": { "zh-TW": "生咖基本應援物", "en": "Basic Support Goods" },
-      "copy_1795942068960_485": { "zh-TW": "Lucky Draw", "en": "Lucky Draw" },
-      "copy_1795942203172_619": { "zh-TW": "手幅", "en": "Slogan" },
+      "copy_1795942068960_485": { "zh-TW": "Lucky Draw說明", "en": "Lucky Draw Rules" },
       "1795943512595": { "zh-TW": "Winter is coming", "en": "Winter is coming" },
-      "folder_1795952437157": { "zh-TW": "WINTER CD", "en": "WINTER CD" },
-      "1795952514637": { "zh-TW": "WINTER Blues CD", "en": "WINTER Blues CD" },
-      "1795952587620": { "zh-TW": "WINTER Blues video", "en": "WINTER Blues video" },
       "1797219160857": { "zh-TW": "生咖資訊", "en": "Bday Cafe Info" },
       "1797220280966": { "zh-TW": "生咖基本應援物", "en": "Basic Support Goods" },
-      "1797220368540": { "zh-TW": "生咖資訊", "en": "Bday Cafe Guide" }
+      "1797220368540": { "zh-TW": "生咖資訊", "en": "Bday Cafe Guide" },
+      "1797665406157": { "zh-TW": "Lucky Draw獎品", "en": "Lucky Draw Prizes" },
+      "folder_1797666611041": { "zh-TW": "手幅", "en": "Slogans" },
+      "1797666658996": { "zh-TW": "Saddle Up手幅", "en": "Saddle Up Slogan" },
+      "copy_1797666680009_268": { "zh-TW": "Serenade手幅", "en": "Serenade Slogan" },
+      "copy_1797666793773_777": { "zh-TW": "CD PLAYLIST", "en": "CD PLAYLIST" },
+      "copy_1797666793773_140": { "zh-TW": "WINTER CD PLAYLIST (副本)", "en": "WINTER CD PLAYLIST" },
+      "copy_1797666793773_97": { "zh-TW": "WINTER SOLO CD (副本)", "en": "WINTER SOLO CD" },
+      "copy_1797666793773_277": { "zh-TW": "WINTER Blues CD (副本)", "en": "WINTER Blues CD" },
+      "folder_1797667243484": { "zh-TW": "年曆", "en": "Calendar" },
+      "1797667264344": { "zh-TW": "2027年曆", "en": "2027 Calendar" },
+      "folder_1797667701048": { "zh-TW": "寫真集套組", "en": "Photobook Set" },
+      "1797667737311": { "zh-TW": "寫真集套組", "en": "Photobook Set" }
     };
 
     const NOTE_CONTENT_I18N = {
@@ -954,7 +974,7 @@
         navBack: "⬅ 上一步",
         navForward: "➡ 下一步",
         downloadPhoto: "下載照片",
-        zoomHint: "雙指／雙擊可縮放",
+        zoomHint: "滾輪／雙指可縮放、按住可拖曳",
         albumTracks: "曲目清單：",
         wildwestTitle: "WINTER WILDWEST 視訊",
         saveModalHint: "📱 手機請長按圖片選擇「儲存影像」或「加入照片」<br>💻 電腦請在圖片上按右鍵選擇「另存圖片」"
@@ -994,7 +1014,7 @@
         navBack: "⬅ Back",
         navForward: "➡ Forward",
         downloadPhoto: "Save Photo",
-        zoomHint: "Pinch or double-tap to zoom",
+        zoomHint: "Scroll/pinch to zoom, drag to pan",
         albumTracks: "Track List:",
         wildwestTitle: "WINTER WILDWEST Video Call",
         saveModalHint: "📱 Long-press the image to Save to Photos<br>💻 Right-click the image to Save As"
@@ -1129,26 +1149,12 @@
           "id": "copy_1795942068960_485",
           "parentId": "folder_1789230844971",
           "type": "note",
-          "name": "Lucky Draw",
+          "name": "Lucky Draw說明",
           "icon": "https://win98icons.alexmeub.com/icons/png/notepad-5.png",
           "content": "🎁 Lucky Draw抽獎\r\n01.01｜生日限定・限量 100 份\r\n01.02–01.03｜每日限量 50 份\r\n憑號碼牌領取入場應援禮＋抽獎券，領取抽獎券後，即可於所屬入場梯次進行抽獎。\r\n三天共用同一獎池，( )內數字代表獎品總量。",
           "pos": {
             "x": 144,
             "y": 144
-          }
-        },
-        {
-          "id": "copy_1795942203172_619",
-          "parentId": "folder_1789230844971",
-          "type": "image",
-          "name": "手幅",
-          "icon": "assets/photo/serenade_cheering_kit.png",
-          "content": "",
-          "url": "",
-          "mediaUrl": "assets/photo/serenade_cheering_kit.png",
-          "pos": {
-            "x": 168,
-            "y": 168
           }
         },
         {
@@ -1160,47 +1166,6 @@
           "content": "",
           "url": "",
           "mediaUrl": "assets/videos/final_poster_video.mp4",
-          "pos": {
-            "x": 120,
-            "y": 120
-          }
-        },
-        {
-          "id": "folder_1795952437157",
-          "parentId": "folder_1789230844971",
-          "type": "folder",
-          "name": "WINTER CD",
-          "iconType": "pure",
-          "icon": "https://win98icons.alexmeub.com/icons/png/directory_open_file_mydocs-4.png",
-          "coverBadge": "",
-          "pos": {
-            "x": 120,
-            "y": 120
-          }
-        },
-        {
-          "id": "1795952514637",
-          "parentId": "folder_1795952437157",
-          "type": "image",
-          "name": "WINTER Blues CD",
-          "icon": "assets/photo/bluescd/WINTER BluesCD_ig_1080x1080.jpg",
-          "content": "",
-          "url": "",
-          "mediaUrl": "assets/photo/bluescd/WINTER BluesCD_ig_1080x1080.jpg",
-          "pos": {
-            "x": 120,
-            "y": 120
-          }
-        },
-        {
-          "id": "1795952587620",
-          "parentId": "folder_1795952437157",
-          "type": "video",
-          "name": "WINTER Blues video",
-          "icon": "assets/photo/bluescd/WINTER BluesCD內_wide_1920x1080.jpg",
-          "content": "",
-          "url": "",
-          "mediaUrl": "assets/videos/WINTER BluesCD前翻_1080x1350.mp4",
           "pos": {
             "x": 120,
             "y": 120
@@ -1247,11 +1212,175 @@
             "x": 120,
             "y": 120
           }
+        },
+        {
+          "id": "1797665406157",
+          "parentId": "folder_1789230844971",
+          "type": "image",
+          "name": "Lucky Draw獎品",
+          "icon": "assets/photo/luckydraw.png",
+          "content": "",
+          "url": "",
+          "mediaUrl": "assets/photo/luckydraw.png",
+          "pos": {
+            "x": 120,
+            "y": 120
+          }
+        },
+        {
+          "id": "folder_1797666611041",
+          "parentId": "folder_1789230844971",
+          "type": "folder",
+          "name": "手幅",
+          "iconType": "pure",
+          "icon": "https://win98icons.alexmeub.com/icons/png/directory_open_file_mydocs-4.png",
+          "coverBadge": "",
+          "pos": {
+            "x": 120,
+            "y": 120
+          }
+        },
+        {
+          "id": "1797666658996",
+          "parentId": "folder_1797666611041",
+          "type": "image",
+          "name": "Saddle Up手幅",
+          "icon": "assets/photo/saddleup_cheering_kit.png",
+          "content": "",
+          "url": "",
+          "mediaUrl": "assets/photo/saddleup_cheering_kit.png",
+          "pos": {
+            "x": 120,
+            "y": 120
+          }
+        },
+        {
+          "id": "copy_1797666680009_268",
+          "parentId": "folder_1797666611041",
+          "type": "image",
+          "name": "Serenade手幅",
+          "icon": "assets/photo/serenade_cheering_kit.png",
+          "content": "",
+          "url": "",
+          "mediaUrl": "assets/photo/serenade_cheering_kit.png",
+          "pos": {
+            "x": 192,
+            "y": 192
+          }
+        },
+        {
+          "id": "copy_1797666793773_777",
+          "parentId": "folder_1789230844971",
+          "type": "folder",
+          "name": "CD PLAYLIST",
+          "iconType": "pure",
+          "icon": "https://win98icons.alexmeub.com/icons/png/directory_open_file_mydocs-4.png",
+          "coverBadge": "",
+          "pos": {
+            "x": 144,
+            "y": 144
+          }
+        },
+        {
+          "id": "copy_1797666793773_140",
+          "parentId": "copy_1797666793773_777",
+          "type": "image",
+          "name": "WINTER CD PLAYLIST (副本)",
+          "icon": "assets/photo/post_cdplaylist.png",
+          "content": "",
+          "url": "",
+          "mediaUrl": "assets/photo/post_cdplaylist.png",
+          "pos": {
+            "x": 144,
+            "y": 144
+          }
+        },
+        {
+          "id": "copy_1797666793773_97",
+          "parentId": "copy_1797666793773_777",
+          "type": "video",
+          "name": "WINTER SOLO CD (副本)",
+          "icon": "assets/photo/bluescd/WINTER SOLO CD內_wide_1920x1080.jpg",
+          "content": "",
+          "url": "",
+          "mediaUrl": "assets/videos/WINTER SOLO CD前翻_1080x1350.mp4",
+          "pos": {
+            "x": 144,
+            "y": 144
+          }
+        },
+        {
+          "id": "copy_1797666793773_277",
+          "parentId": "copy_1797666793773_777",
+          "type": "video",
+          "name": "WINTER Blues CD (副本)",
+          "icon": "assets/photo/bluescd/WINTER BluesCD內_wide_1920x1080.jpg",
+          "content": "",
+          "url": "",
+          "mediaUrl": "assets/videos/WINTER BluesCD前翻_1080x1350.mp4",
+          "pos": {
+            "x": 168,
+            "y": 168
+          }
+        },
+        {
+          "id": "folder_1797667243484",
+          "parentId": "folder_1789230844971",
+          "type": "folder",
+          "name": "年曆",
+          "iconType": "pure",
+          "icon": "https://win98icons.alexmeub.com/icons/png/directory_open_file_mydocs-4.png",
+          "coverBadge": "",
+          "pos": {
+            "x": 120,
+            "y": 120
+          }
+        },
+        {
+          "id": "1797667264344",
+          "parentId": "folder_1797667243484",
+          "type": "image",
+          "name": "2027年曆",
+          "icon": "assets/photo/calendar.png",
+          "content": "",
+          "url": "",
+          "mediaUrl": "assets/photo/calendar.png",
+          "pos": {
+            "x": 120,
+            "y": 120
+          }
+        },
+        {
+          "id": "folder_1797667701048",
+          "parentId": "folder_1789230844971",
+          "type": "folder",
+          "name": "寫真集套組",
+          "iconType": "pure",
+          "icon": "https://win98icons.alexmeub.com/icons/png/directory_open_file_mydocs-4.png",
+          "coverBadge": "",
+          "pos": {
+            "x": 120,
+            "y": 120
+          }
+        },
+        {
+          "id": "1797667737311",
+          "parentId": "folder_1797667701048",
+          "type": "image",
+          "name": "寫真集套組",
+          "icon": "assets/photo/photobook_set.png",
+          "content": "",
+          "url": "",
+          "mediaUrl": "assets/photo/photobook_set.png",
+          "pos": {
+            "x": 120,
+            "y": 120
+          }
         }
       ]
     };
 
-    const CONFIG_VERSION = "winter_desktop_clean_wildwest_v2026_91";
+    const CONFIG_VERSION = "winter_desktop_clean_wildwest_v2026_92";
     if (localStorage.getItem("winter_version") !== CONFIG_VERSION) {
       localStorage.setItem("winter_version", CONFIG_VERSION);
       localStorage.setItem("winter_desktop_config", JSON.stringify(MASTER_CONFIG));
@@ -1913,6 +2042,10 @@
           win.style.top = isMobile ? '35%' : '50%';
           win.style.left = '50%';
           win.style.transform = 'translate(-50%, -50%)';
+        } else if (id === 'media-gallery-win') {
+          win.style.top = 'calc(var(--topbar-h) + 8px)';
+          win.style.left = '50%';
+          win.style.transform = 'translateX(-50%)';
         } else if (isMobile) {
           win.style.top = 'calc(var(--topbar-h) + 8px)';
           win.style.left = '50%';
@@ -1989,12 +2122,12 @@
           win.style.width = prev.width; win.style.height = prev.height;
           win.style.transform = prev.transform || 'none';
         } else {
-          if (isMobile) {
+          if (isMobile || id === 'media-gallery-win') {
             win.style.top = 'calc(var(--topbar-h) + 8px)';
             win.style.left = '50%';
             win.style.transform = 'translateX(-50%)';
-            win.style.width = '96vw';
-            win.style.height = 'auto';
+            win.style.width = '92vw';
+            win.style.height = 'calc(100dvh - var(--taskbar-h) - var(--topbar-h) - 24px)';
           } else {
             win.style.top = '50%'; win.style.left = '50%';
             win.style.transform = 'translate(-50%, -50%)';
@@ -2200,10 +2333,21 @@
       saveState();
     }
 
-    /* 照片縮放狀態管理 */
+    /* 照片縮放與拖曳平移狀態管理 */
     let photoScale = 1;
     let photoPanX = 0;
     let photoPanY = 0;
+
+    function updateStageCursorClass() {
+      const stage = document.getElementById('gallerySwipeStage');
+      if (!stage) return;
+      if (photoScale > 1.02) {
+        stage.classList.add('can-pan');
+      } else {
+        stage.classList.remove('can-pan');
+        stage.classList.remove('is-panning');
+      }
+    }
 
     function resetPhotoTransform() {
       photoScale = 1;
@@ -2218,6 +2362,7 @@
       if (isInteracting) img.classList.add('is-interacting');
       else img.classList.remove('is-interacting');
       img.style.transform = `translate3d(${photoPanX}px, ${photoPanY}px, 0) scale(${photoScale})`;
+      updateStageCursorClass();
     }
 
     /* 開啟統一照片＋影片輪播檢視器 */
@@ -2329,7 +2474,7 @@
       closeWindow('media-gallery-win', e);
     }
 
-    /* 檢視器觸控與滑鼠手勢 */
+    /* 檢視器觸控與電腦滑鼠手勢（支援滾輪/雙指縮放 + 滑鼠左鍵/手指拖曳移動至指定位置） */
     (function initGalleryGestures() {
       const stage = document.getElementById('gallerySwipeStage');
       let initialPinchDist = 0;
@@ -2343,6 +2488,10 @@
       let isPanning = false;
       let lastTapTime = 0;
 
+      // 電腦滑鼠拖曳狀態
+      let isMouseDragging = false;
+      let mouseMoved = false;
+
       function isCurrentImage() {
         const item = activeGalleryPlaylist[currentGalleryIndex];
         return item && item.type === 'image';
@@ -2352,6 +2501,7 @@
         return Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
       }
 
+      /* 1. 手機觸控縮放與平移 */
       stage.addEventListener('touchstart', (e) => {
         if (!isCurrentImage()) return;
 
@@ -2427,23 +2577,70 @@
         }
       }, { passive: true });
 
+      /* 2. 電腦滑鼠滾輪縮放 */
       stage.addEventListener('wheel', (e) => {
         if (!isCurrentImage()) return;
         e.preventDefault();
         const delta = e.deltaY < 0 ? 0.25 : -0.25;
         photoScale = Math.min(4.5, Math.max(1, photoScale + delta));
-        if (photoScale === 1) {
+        if (photoScale <= 1.02) {
+          photoScale = 1;
           photoPanX = 0;
           photoPanY = 0;
         }
         applyPhotoTransform(false);
       }, { passive: false });
 
-      stage.addEventListener('dblclick', () => {
+      /* 3. 電腦滑鼠左鍵按住拖曳移動圖片位置 */
+      stage.addEventListener('mousedown', (e) => {
         if (!isCurrentImage()) return;
-        if (photoScale > 1.05) resetPhotoTransform();
-        else {
+        if (e.button !== 0) return;
+        e.preventDefault();
+        isMouseDragging = true;
+        mouseMoved = false;
+        startX = e.clientX;
+        startY = e.clientY;
+        initialPanX = photoPanX;
+        initialPanY = photoPanY;
+        if (photoScale > 1.02) {
+          stage.classList.add('is-panning');
+        }
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!isMouseDragging || !isCurrentImage()) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        if (Math.abs(dx) > 3 || Math.abs(dy) > 3) {
+          mouseMoved = true;
+        }
+        if (photoScale > 1.02) {
+          photoPanX = initialPanX + dx;
+          photoPanY = initialPanY + dy;
+          applyPhotoTransform(true);
+        }
+      });
+
+      window.addEventListener('mouseup', () => {
+        if (!isMouseDragging) return;
+        isMouseDragging = false;
+        stage.classList.remove('is-panning');
+        applyPhotoTransform(false);
+      });
+
+      /* 4. 電腦滑鼠雙擊快速放大 / 還原 */
+      stage.addEventListener('dblclick', (e) => {
+        if (!isCurrentImage()) return;
+        if (photoScale > 1.05) {
+          resetPhotoTransform();
+        } else {
+          // 雙擊時以點擊位置為參考偏移放大，方便查看指定區域
+          const rect = stage.getBoundingClientRect();
+          const offsetX = (rect.left + rect.width / 2) - e.clientX;
+          const offsetY = (rect.top + rect.height / 2) - e.clientY;
           photoScale = 2.2;
+          photoPanX = offsetX * 0.8;
+          photoPanY = offsetY * 0.8;
           applyPhotoTransform(false);
         }
       });

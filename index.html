@@ -208,7 +208,6 @@
       background: #42586e;
       color: #fff;
     }
-    /* 資料夾與 CD 圖示保持標準精巧比例 */
     #folderInnerContent .icon-art-box {
       width: 52px;
       height: 52px;
@@ -222,7 +221,6 @@
       width: 24px;
       height: 24px;
     }
-    /* 記事本與連結圖示：無灰框、精巧尺寸 */
     #folderInnerContent .single-file-img {
       width: 46px !important;
       height: 46px !important;
@@ -231,7 +229,6 @@
       border: none !important;
       padding: 0 !important;
     }
-    /* 僅照片與影片縮圖放大顯示，且無任何灰色外框 */
     #folderInnerContent .single-file-img.is-media-thumb {
       width: 96px !important;
       height: 82px !important;
@@ -309,7 +306,7 @@
       max-height: 70vh !important;
     }
 
-    /* 專屬記事本閱讀視窗（解決電腦版 alert 字數過長截斷滑不動的問題，尺寸適中不佔滿版） */
+    /* 專屬記事本閱讀視窗 */
     #note-viewer-win {
       position: fixed;
       display: none;
@@ -485,7 +482,6 @@
       font-weight: bold; font-size: 11px; padding: 2px 8px; height: 26px;
       display: inline-flex; align-items: center; justify-content: center; gap: 5px;
     }
-    /* 下排純三角形切換按鍵樣式 */
     .media-toolbar button.tri-nav-btn {
       min-width: 44px;
       padding: 2px 10px;
@@ -694,7 +690,7 @@
     </div>
   </div>
 
-  <!-- 專屬記事本閱讀視窗（電腦與手機皆可順暢滾動閱讀完整全文，不會被原生 alert 截斷） -->
+  <!-- 專屬記事本閱讀視窗 -->
   <div id="note-viewer-win" class="window win-modal" onclick="event.stopPropagation()">
     <div class="title-bar" onmousedown="dragElement(this.parentElement, event)">
       <div class="title-bar-text" id="noteViewerTitle">📝 記事本</div>
@@ -846,7 +842,7 @@
         <button class="admin-only" id="fBtnImage" onclick="createItemInsideFolder('image', event)">+ 圖片</button>
         <button class="admin-only" id="fBtnPaste" onclick="pasteItem(currentOpenFolderId, event)" style="background:#ffffe0; font-weight:bold;">📌 貼上到此</button>
       </div>
-      <div id="folderInnerContent" style="display:flex; gap:14px; flex-wrap:wrap; min-height:140px; padding:12px; background:#fff; border: 2px inset #dfdfdf;"></div>
+      <div id="folderInnerContent" style="display:flex; gap:16px; flex-wrap:wrap; min-height:160px; padding:14px; background:#fff; border: 2px inset #dfdfdf;"></div>
     </div>
   </div>
 
@@ -871,7 +867,7 @@
     </div>
   </div>
 
-  <!-- 統一照片＋影片連續瀏覽檢視器（支援電腦與手機完整顯示、滾輪/雙指縮放、滑鼠/手指拖曳平移） -->
+  <!-- 統一照片＋影片連續瀏覽檢視器 -->
   <div id="media-gallery-win" class="window win-modal" onclick="event.stopPropagation()">
     <div class="title-bar" onmousedown="dragElement(this.parentElement, event)">
       <div class="title-bar-text" id="galleryViewerTitle">🖼️ 檢視器</div>
@@ -999,8 +995,8 @@
 
     const NOTE_CONTENT_I18N = {
       "n1": {
-        "zh-TW": "基本應援物\r\n1/1生日當天  100份\r\nL夾-生日款\r\nA4海報-生日款\r\n小卡*2-生日款\r\n入場票根-生日款\r\n人生四格\r\n——————————\r\n½-⅓ 兩天各50份\r\nL夾\r\nA4海報\r\n小卡*2\r\n入場票根\r\n人生四格",
-        "en": "Basic Support Goods\r\n1/1 Birthday — 100 sets\r\nL-Folder (Birthday Ver.)\r\nA4 Poster (Birthday Ver.)\r\nPhotocard x2 (Birthday Ver.)\r\nAdmission Ticket (Birthday Ver.)\r\n4-Cut Photo\r\n——————————\r\n1/2–1/3 — 50 sets per day\r\nL-Folder\r\nA4 Poster\r\nPhotocard x2\r\nAdmission Ticket\r\n4-Cut Photo"
+        "zh-TW": "基本應援物\r\n1/1生日當天  100份\r\nL夾-生日款\r\nA4海報-生日款\r\n小卡*2-生日款\r\n人生四格\r\n——————————\r\n1/2與1/3兩天各50份\r\nL夾\r\nA4海報\r\n小卡*2\r\n人生四格",
+        "en": "Basic Support Goods\r\n1/1 Birthday — 100 sets\r\nL-Folder (Birthday Ver.)\r\nA4 Poster (Birthday Ver.)\r\nPhotocard x2 (Birthday Ver.)\r\n4-Cut Photo\r\n——————————\r\n1/2 & 1/3 — 50 sets per day\r\nL-Folder\r\nA4 Poster\r\nPhotocard x2\r\n4-Cut Photo"
       },
       "copy_1795942068960_485": {
         "zh-TW": "🎁 Lucky Draw抽獎\r\n01.01｜生日限定・限量 100 份\r\n01.02–01.03｜每日限量 50 份\r\n憑號碼牌領取入場應援禮＋抽獎券，領取抽獎券後，即可於所屬入場梯次進行抽獎。\r\n三天共用同一獎池，( )內數字代表獎品總量。",
@@ -1166,7 +1162,7 @@
           "type": "note",
           "name": "生咖基本應援物",
           "icon": "https://win98icons.alexmeub.com/icons/png/notepad-5.png",
-          "content": "基本應援物\r\n1/1生日當天  100份\r\nL夾-生日款\r\nA4海報-生日款\r\n小卡*2-生日款\r\n入場票根-生日款\r\n人生四格\r\n——————————\r\n½-⅓ 兩天各50份\r\nL夾\r\nA4海報\r\n小卡*2\r\n入場票根\r\n人生四格",
+          "content": "基本應援物\r\n1/1生日當天  100份\r\nL夾-生日款\r\nA4海報-生日款\r\n小卡*2-生日款\r\n人生四格\r\n——————————\r\n1/2與1/3兩天各50份\r\nL夾\r\nA4海報\r\n小卡*2\r\n人生四格",
           "pos": {
             "x": 6,
             "y": 244
@@ -1472,7 +1468,7 @@
       ]
     };
 
-    const CONFIG_VERSION = "winter_desktop_clean_wildwest_v2026_94";
+    const CONFIG_VERSION = "winter_desktop_clean_wildwest_v2026_95";
     if (localStorage.getItem("winter_version") !== CONFIG_VERSION) {
       localStorage.setItem("winter_version", CONFIG_VERSION);
       localStorage.setItem("winter_desktop_config", JSON.stringify(MASTER_CONFIG));
@@ -2583,7 +2579,7 @@
       closeWindow('media-gallery-win', e);
     }
 
-    /* 檢視器觸控與電腦滑鼠手勢（支援滾輪/雙指縮放 + 滑鼠左鍵/手指拖曳移動至指定位置） */
+    /* 檢視器觸控與電腦滑鼠手勢 */
     (function initGalleryGestures() {
       const stage = document.getElementById('gallerySwipeStage');
       let initialPinchDist = 0;

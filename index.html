@@ -192,12 +192,13 @@
       font-family: "Pixelated MS Sans Serif", Arial, sans-serif !important;
     }
 
-    /* 資料夾內部：放大預覽圖示與容器，確保開啟資料夾即可清楚看見縮圖內容 */
+    /* 資料夾內部：資料夾與記事本維持精巧尺寸、無灰色外框；僅照片與影片縮圖放大 */
     #folderInnerContent .icon-wrapper {
-      width: 132px;
-      padding: 8px 6px;
+      width: 114px;
+      padding: 6px 4px;
       color: #111;
       text-shadow: none;
+      justify-content: flex-end;
     }
     #folderInnerContent .icon-wrapper.selected {
       background: rgba(66, 88, 110, 0.22);
@@ -207,31 +208,41 @@
       background: #42586e;
       color: #fff;
     }
+    /* 資料夾與 CD 圖示保持標準精巧比例 */
     #folderInnerContent .icon-art-box {
-      width: 84px;
-      height: 84px;
+      width: 52px;
+      height: 52px;
     }
     #folderInnerContent .icon-art-box .base-img,
     #folderInnerContent .icon-art-box .dog-wildwest-icon {
-      width: 78px;
-      height: 78px;
+      width: 46px;
+      height: 46px;
     }
     #folderInnerContent .icon-art-box .custom-cover-badge {
-      width: 34px;
-      height: 34px;
+      width: 24px;
+      height: 24px;
     }
+    /* 記事本與連結圖示：無灰框、精巧尺寸 */
     #folderInnerContent .single-file-img {
-      width: 108px !important;
-      height: 92px !important;
+      width: 46px !important;
+      height: 46px !important;
       object-fit: contain !important;
-      background: #f5f5f5;
-      border: 1px solid #d0d0d0;
-      padding: 2px;
-      border-radius: 2px;
+      background: transparent !important;
+      border: none !important;
+      padding: 0 !important;
+    }
+    /* 僅照片與影片縮圖放大顯示，且無任何灰色外框 */
+    #folderInnerContent .single-file-img.is-media-thumb {
+      width: 96px !important;
+      height: 82px !important;
+      object-fit: contain !important;
+      background: transparent !important;
+      border: none !important;
+      padding: 0 !important;
     }
     #folderInnerContent .icon-wrapper span {
       font-size: 12px;
-      margin-top: 6px;
+      margin-top: 5px;
       line-height: 1.3;
     }
 
@@ -266,7 +277,7 @@
 
     /* 手機直向：資料夾/視訊/相簿靠上展開 */
     @media (max-width: 768px) {
-      .win-modal:not(.maximized):not(#notification-modal-win) {
+      .win-modal:not(.maximized):not(#notification-modal-win):not(#note-viewer-win) {
         top: calc(var(--topbar-h) + 8px) !important;
         left: 50% !important;
         transform: translateX(-50%) !important;
@@ -275,7 +286,7 @@
         max-height: calc(100dvh - var(--taskbar-h) - var(--topbar-h) - 16px) !important;
         resize: none !important;
       }
-      .win-modal:not(.maximized):not(#notification-modal-win) .window-body {
+      .win-modal:not(.maximized):not(#notification-modal-win):not(#note-viewer-win) .window-body {
         max-height: calc(100dvh - var(--taskbar-h) - var(--topbar-h) - 42px) !important;
       }
     }
@@ -296,6 +307,44 @@
     #notification-modal-win .window-body {
       height: auto !important;
       max-height: 70vh !important;
+    }
+
+    /* 專屬記事本閱讀視窗（解決電腦版 alert 字數過長截斷滑不動的問題，尺寸適中不佔滿版） */
+    #note-viewer-win {
+      position: fixed;
+      display: none;
+      width: 380px !important;
+      max-width: 92vw !important;
+      min-width: 280px !important;
+      min-height: 220px !important;
+      height: auto !important;
+      max-height: 74vh !important;
+      z-index: 7500;
+      box-shadow: 3px 3px 14px rgba(0,0,0,0.65);
+      background: #c0c0c0;
+    }
+    #note-viewer-win .window-body {
+      display: flex;
+      flex-direction: column;
+      height: auto !important;
+      max-height: calc(74vh - 28px) !important;
+      padding: 8px;
+      overflow: hidden !important;
+    }
+    #noteViewerScrollBox {
+      flex: 1;
+      background: #fff;
+      border: 2px inset #dfdfdf;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: #111;
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-y: auto;
+      max-height: 54vh;
+      user-select: text !important;
+      -webkit-user-select: text !important;
     }
 
     /* 視訊視窗自適應 */
@@ -645,6 +694,24 @@
     </div>
   </div>
 
+  <!-- 專屬記事本閱讀視窗（電腦與手機皆可順暢滾動閱讀完整全文，不會被原生 alert 截斷） -->
+  <div id="note-viewer-win" class="window win-modal" onclick="event.stopPropagation()">
+    <div class="title-bar" onmousedown="dragElement(this.parentElement, event)">
+      <div class="title-bar-text" id="noteViewerTitle">📝 記事本</div>
+      <div class="title-bar-controls">
+        <button type="button" onmousedown="event.stopPropagation()" aria-label="Minimize" onclick="minimizeWindow('note-viewer-win', '記事本', event)" title="最小化"></button>
+        <button type="button" onmousedown="event.stopPropagation()" aria-label="Maximize" onclick="toggleMaximize('note-viewer-win', event)" title="最大化/還原"></button>
+        <button type="button" onmousedown="event.stopPropagation()" aria-label="Close" onclick="closeWindow('note-viewer-win', event)" title="關閉"></button>
+      </div>
+    </div>
+    <div class="window-body">
+      <div id="noteViewerScrollBox"></div>
+      <div style="text-align:right; margin-top:8px; flex-shrink:0;">
+        <button type="button" id="noteCloseBtn" onclick="closeWindow('note-viewer-win', event)" style="font-weight:bold; padding:2px 14px;">確定 (OK)</button>
+      </div>
+    </div>
+  </div>
+
   <!-- 管理員：通知彈窗設定視窗 -->
   <div id="notif-config-win" class="window win-modal" style="max-width: 360px; z-index: 4000 !important;" onclick="event.stopPropagation()">
     <div class="title-bar">
@@ -779,7 +846,7 @@
         <button class="admin-only" id="fBtnImage" onclick="createItemInsideFolder('image', event)">+ 圖片</button>
         <button class="admin-only" id="fBtnPaste" onclick="pasteItem(currentOpenFolderId, event)" style="background:#ffffe0; font-weight:bold;">📌 貼上到此</button>
       </div>
-      <div id="folderInnerContent" style="display:flex; gap:16px; flex-wrap:wrap; min-height:160px; padding:14px; background:#fff; border: 2px inset #dfdfdf;"></div>
+      <div id="folderInnerContent" style="display:flex; gap:14px; flex-wrap:wrap; min-height:140px; padding:12px; background:#fff; border: 2px inset #dfdfdf;"></div>
     </div>
   </div>
 
@@ -1405,7 +1472,7 @@
       ]
     };
 
-    const CONFIG_VERSION = "winter_desktop_clean_wildwest_v2026_93";
+    const CONFIG_VERSION = "winter_desktop_clean_wildwest_v2026_94";
     if (localStorage.getItem("winter_version") !== CONFIG_VERSION) {
       localStorage.setItem("winter_version", CONFIG_VERSION);
       localStorage.setItem("winter_desktop_config", JSON.stringify(MASTER_CONFIG));
@@ -1459,6 +1526,7 @@
       setTxt('menuAdminTxt', t.menuAdmin);
 
       setTxt('notifOkBtn', t.notifOk);
+      setTxt('noteCloseBtn', t.notifOk);
       setTxt('btnNavBack', t.navBack);
       setTxt('btnNavForward', t.navForward);
       setTxt('downloadPhotoTxt', t.downloadPhoto);
@@ -1751,7 +1819,8 @@
         }
       } else {
         const displayIcon = (item.type === 'image' && item.mediaUrl) ? item.mediaUrl : (item.icon || ICON_FOLDER_DEFAULT);
-        iconHtml = `<img src="${displayIcon}" class="single-file-img" style="width:42px; height:42px; object-fit:contain;" onerror="this.src='${ICON_FOLDER_DEFAULT}'">`;
+        const mediaClass = (item.type === 'image' || item.type === 'video') ? 'is-media-thumb' : '';
+        iconHtml = `<img src="${displayIcon}" class="single-file-img ${mediaClass}" style="width:42px; height:42px; object-fit:contain;" onerror="this.src='${ICON_FOLDER_DEFAULT}'">`;
       }
 
       const checkHtml = `<input type="checkbox" class="icon-select-check" ${isSelected ? 'checked' : ''} onclick="selectItem('${item.id}', event)">`;
@@ -1829,6 +1898,17 @@
       el.addEventListener('touchstart', onPointerDown, { passive: true });
     }
 
+    function openNoteViewerWindow(item) {
+      const titleEl = document.getElementById('noteViewerTitle');
+      const bodyBox = document.getElementById('noteViewerScrollBox');
+      if (titleEl) titleEl.innerText = `📝 ${getItemDisplayName(item)}`;
+      if (bodyBox) {
+        bodyBox.innerText = getItemDisplayContent(item);
+        bodyBox.scrollTop = 0;
+      }
+      openWindow('note-viewer-win');
+    }
+
     function handleItemClick(item) {
       if (item.type === 'wildwest_standalone') {
         openWinterWildwestWindow();
@@ -1841,7 +1921,7 @@
       } else if (item.type === 'image' || item.type === 'video') {
         openMediaGalleryByItem(item);
       } else if (item.type === 'note') {
-        alert(`【${getItemDisplayName(item)}】\n\n${getItemDisplayContent(item)}`);
+        openNoteViewerWindow(item);
       } else if (item.type === 'link') {
         if (item.url) window.open(item.url, '_blank');
       }
@@ -2065,6 +2145,10 @@
       if (!win.classList.contains('maximized') && !windowRestoreBounds[id]) {
         if (id === 'notification-modal-win') {
           win.style.top = isMobile ? '35%' : '50%';
+          win.style.left = '50%';
+          win.style.transform = 'translate(-50%, -50%)';
+        } else if (id === 'note-viewer-win') {
+          win.style.top = '50%';
           win.style.left = '50%';
           win.style.transform = 'translate(-50%, -50%)';
         } else if (id === 'media-gallery-win') {
@@ -2316,7 +2400,7 @@
         icon = W_FORM_ICON;
       }
 
-      itemsData.push({ id: Date.now().toString(), parentId, type, name, icon, content, url, mediaUrl, pos: { x: 120, y: 120 } });
+      itemsData.push({ id: Date.now().toString(), parentId, type, name: cleanCopySuffix(name), icon, content, url, mediaUrl, pos: { x: 120, y: 120 } });
       saveState();
     }
 
@@ -2513,7 +2597,6 @@
       let isPanning = false;
       let lastTapTime = 0;
 
-      // 電腦滑鼠拖曳狀態
       let isMouseDragging = false;
 
       function isCurrentImage() {
@@ -2525,7 +2608,6 @@
         return Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
       }
 
-      /* 1. 手機觸控縮放與平移 */
       stage.addEventListener('touchstart', (e) => {
         if (!isCurrentImage()) return;
 
@@ -2601,7 +2683,6 @@
         }
       }, { passive: true });
 
-      /* 2. 電腦滑鼠滾輪縮放 */
       stage.addEventListener('wheel', (e) => {
         if (!isCurrentImage()) return;
         e.preventDefault();
@@ -2615,7 +2696,6 @@
         applyPhotoTransform(false);
       }, { passive: false });
 
-      /* 3. 電腦滑鼠左鍵按住拖曳移動圖片位置 */
       stage.addEventListener('mousedown', (e) => {
         if (!isCurrentImage()) return;
         if (e.button !== 0) return;
@@ -2648,7 +2728,6 @@
         applyPhotoTransform(false);
       });
 
-      /* 4. 電腦滑鼠雙擊快速放大 / 還原 */
       stage.addEventListener('dblclick', (e) => {
         if (!isCurrentImage()) return;
         if (photoScale > 1.05) {

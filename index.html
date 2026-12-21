@@ -635,6 +635,7 @@
       <button class="admin-only" id="topBtnFolder" onclick="createFolderWithCoverChoice(null, event)">+ 資料夾</button>
       <button class="admin-only" id="topBtnWildwest" onclick="openWinterWildwestWindow()">🤠 開啟 WILDWEST 視訊</button>
       <button class="admin-only" id="topBtnCd" onclick="window.open('https://winterplaylist.netlify.app', '_blank')">💿 開啟 WINTER PLAYLIST</button>
+      <button class="admin-only" id="topBtnPhotobooth" onclick="window.open('https://happy-winter-photobooth.netlify.app/', '_blank')">📸 開啟 WINTER Photobooth拍貼</button>
       <button class="admin-only" id="topBtnAlbum" onclick="createAlbumWithCoverChoice(null, event)">+ 傳統專輯</button>
       <button class="admin-only" id="topBtnVideo" onclick="createItem('video', null, event)">+ 音樂/影片</button>
       <button class="admin-only" id="topBtnImage" onclick="createItem('image', null, event)">+ 圖片</button>
@@ -763,7 +764,7 @@
     </div>
   </div>
 
-  <!-- 開始選單 -->
+  <!-- 開始選單 (WINTER NAVIGATION) -->
   <div id="startMenu" class="start-menu" onclick="event.stopPropagation()">
     <div class="start-menu-banner">
       <span>WINTER NAVIGATION</span>
@@ -780,6 +781,10 @@
       <li onclick="openWinterWildwestWindow(); toggleStartMenu(event);" id="menuItemWildwest">
         <img src="https://lh3.googleusercontent.com/d/17WOfRelvxF9qJrmBwUpOuJGdgFaLj06o" width="18" height="18" style="object-fit:contain;">
         <span><strong id="menuWildTxt">進入 WINTER WILDWEST 視訊</strong></span>
+      </li>
+      <li onclick="window.open('https://happy-winter-photobooth.netlify.app/', '_blank'); toggleStartMenu(event);" id="menuItemPhotobooth">
+        <img src="assets/app/photobooth_icon.png" width="18" height="18" style="object-fit:contain;">
+        <span><strong id="menuPhotoboothTxt">開啟 WINTER Photobooth拍貼</strong></span>
       </li>
       <hr style="margin: 4px 0;">
     </ul>
@@ -962,6 +967,7 @@
     const ICON_DISC_PURE = "https://win98icons.alexmeub.com/icons/png/cd_audio_cd_a-4.png";
     const ICON_DISC_DRIVE = "https://win98icons.alexmeub.com/icons/png/cd_drive-5.png";
     const ICON_DOG_PONYO = "https://lh3.googleusercontent.com/d/17WOfRelvxF9qJrmBwUpOuJGdgFaLj06o";
+    const ICON_PHOTOBOOTH = "assets/app/photobooth_icon.png";
     const W_FORM_ICON = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'><path d='M10 4 h20 l10 10 v30 h-30 Z' fill='%23ffffff' stroke='%23000000' stroke-width='2'/><path d='M30 4 v10 h10' fill='%23dfdfdf' stroke='%23000000' stroke-width='2'/><text x='13' y='35' font-family='Arial Black, sans-serif' font-size='22' font-weight='bold' fill='%230000ff'>W</text></svg>";
 
     /* 全局項目名稱多語言字典 */
@@ -972,6 +978,7 @@
       "l1": { "zh-TW": "生咖網站", "en": "BdayCafe Website" },
       "winter_wildwest_entry": { "zh-TW": "WINTER WILDWEST 視訊", "en": "WINTER WILDWEST Video Call" },
       "winter_cd_standalone_entry": { "zh-TW": "WINTER PLAYLIST", "en": "WINTER PLAYLIST" },
+      "winter_photobooth_entry": { "zh-TW": "WINTER Photobooth拍貼", "en": "WINTER Photobooth" },
       "n1": { "zh-TW": "生咖基本應援物", "en": "Basic Support Goods" },
       "copy_1795942068960_485": { "zh-TW": "Lucky Draw說明", "en": "Lucky Draw Rules" },
       "1795943512595": { "zh-TW": "Winter is coming", "en": "Winter is coming" },
@@ -1019,6 +1026,7 @@
         topFolder: "+ 資料夾",
         topWildwest: "🤠 開啟 WILDWEST 視訊",
         topCd: "💿 開啟 WINTER PLAYLIST",
+        topPhotobooth: "📸 開啟 WINTER Photobooth拍貼",
         topAlbum: "+ 傳統專輯",
         topVideo: "+ 音樂/影片",
         topImage: "+ 圖片",
@@ -1036,6 +1044,7 @@
         topSave: "💾 永久儲存",
         menuCd: "開啟 WINTER PLAYLIST",
         menuWildwest: "進入 WINTER WILDWEST 視訊",
+        menuPhotobooth: "開啟 WINTER Photobooth拍貼",
         menuAdmin: "切換管理員模式",
         notifTitle: "✉️ 來自 WINTER 的新訊息",
         notifContent: "歡迎來到專屬於金旼炡WINTER的電腦空間⭐️\n點擊資料夾查看更多資訊!!\n\nWelcome to WINTER's computer space⭐️\nClick the folder to see more information!!",
@@ -1059,6 +1068,7 @@
         topFolder: "+ Folder",
         topWildwest: "🤠 Open WILDWEST Video Call",
         topCd: "💿 Open WINTER PLAYLIST",
+        topPhotobooth: "📸 Open WINTER Photobooth",
         topAlbum: "+ Album",
         topVideo: "+ Media",
         topImage: "+ Photo",
@@ -1076,6 +1086,7 @@
         topSave: "💾 Permanent Save",
         menuCd: "Open WINTER PLAYLIST",
         menuWildwest: "Enter WINTER WILDWEST Video Call",
+        menuPhotobooth: "Open WINTER Photobooth",
         menuAdmin: "Toggle Admin Mode",
         notifTitle: "✉️ New message from WINTER",
         notifContent: "Welcome to WINTER's retro computer space⭐️\nClick on the folders to explore more information!!",
@@ -1154,6 +1165,20 @@
           "pos": {
             "x": 6,
             "y": 435
+          }
+        },
+        {
+          "id": "winter_photobooth_entry",
+          "parentId": null,
+          "type": "photobooth_standalone",
+          "name": "WINTER Photobooth拍貼",
+          "iconType": "pure",
+          "icon": "assets/app/photobooth_icon.png",
+          "coverBadge": "",
+          "url": "https://happy-winter-photobooth.netlify.app/",
+          "pos": {
+            "x": 6,
+            "y": 520
           }
         },
         {
@@ -1468,7 +1493,7 @@
       ]
     };
 
-    const CONFIG_VERSION = "winter_desktop_clean_wildwest_v2026_95";
+    const CONFIG_VERSION = "winter_desktop_clean_wildwest_v2026_96";
     if (localStorage.getItem("winter_version") !== CONFIG_VERSION) {
       localStorage.setItem("winter_version", CONFIG_VERSION);
       localStorage.setItem("winter_desktop_config", JSON.stringify(MASTER_CONFIG));
@@ -1501,6 +1526,7 @@
       setTxt('topBtnFolder', t.topFolder);
       setTxt('topBtnWildwest', t.topWildwest);
       setTxt('topBtnCd', t.topCd);
+      setTxt('topBtnPhotobooth', t.topPhotobooth);
       setTxt('topBtnAlbum', t.topAlbum);
       setTxt('topBtnVideo', t.topVideo);
       setTxt('topBtnImage', t.topImage);
@@ -1519,6 +1545,7 @@
 
       setTxt('menuCdTxt', t.menuCd);
       setTxt('menuWildTxt', t.menuWildwest);
+      setTxt('menuPhotoboothTxt', t.menuPhotobooth);
       setTxt('menuAdminTxt', t.menuAdmin);
 
       setTxt('notifOkBtn', t.notifOk);
@@ -1791,6 +1818,8 @@
       let iconHtml = "";
       if (item.type === 'wildwest_standalone') {
         iconHtml = `<div class="icon-art-box"><img src="${item.icon || ICON_DOG_PONYO}" class="dog-wildwest-icon"></div>`;
+      } else if (item.type === 'photobooth_standalone') {
+        iconHtml = `<div class="icon-art-box"><img src="${item.icon || ICON_PHOTOBOOTH}" class="base-img"></div>`;
       } else if (item.type === 'cd_standalone' || item.type === 'album') {
         if (item.coverBadge) {
           iconHtml = `
@@ -1909,7 +1938,9 @@
       if (item.type === 'wildwest_standalone') {
         openWinterWildwestWindow();
       } else if (item.type === 'cd_standalone') {
-        window.open('https://winterplaylist.netlify.app', '_blank');
+        window.open(item.url || 'https://winterplaylist.netlify.app', '_blank');
+      } else if (item.type === 'photobooth_standalone') {
+        window.open(item.url || 'https://happy-winter-photobooth.netlify.app/', '_blank');
       } else if (item.type === 'folder') {
         openFolderWithHistory(item.id, getItemDisplayName(item));
       } else if (item.type === 'album') {
@@ -1938,7 +1969,8 @@
       const showItems = itemsData.filter(i => 
         visibleIds.includes(i.id) && 
         i.id !== 'winter_wildwest_entry' && 
-        i.id !== 'winter_cd_standalone_entry'
+        i.id !== 'winter_cd_standalone_entry' &&
+        i.id !== 'winter_photobooth_entry'
       );
 
       showItems.forEach(item => {
@@ -1966,7 +1998,11 @@
       box.innerHTML = '';
       const currentIds = currentConfig.startMenuVisibleIds || [];
 
-      const customCandidateItems = itemsData.filter(i => i.id !== 'winter_wildwest_entry' && i.id !== 'winter_cd_standalone_entry');
+      const customCandidateItems = itemsData.filter(i => 
+        i.id !== 'winter_wildwest_entry' && 
+        i.id !== 'winter_cd_standalone_entry' &&
+        i.id !== 'winter_photobooth_entry'
+      );
 
       customCandidateItems.forEach(item => {
         const row = document.createElement('label');
@@ -2427,7 +2463,7 @@
           item.mediaUrl = autoFormatMediaUrl(rawMedia, 'image');
           item.icon = item.mediaUrl;
         }
-      } else if (item.type === 'link') {
+      } else if (item.type === 'link' || item.type === 'photobooth_standalone') {
         const u = prompt("更改跳轉網址：", item.url);
         if (u) item.url = u;
       } else if (item.type === 'note') {
